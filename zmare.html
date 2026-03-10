@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>መዝሙራት - ወልድያ ሰ.ት.ቤ.አ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans Ethiopic', sans-serif; background-color: #000; color: #fff; margin: 0; }
+        .header { padding: 20px; border-bottom: 2px solid #d4af37; position: sticky; top: 0; background: #000; z-index: 100; display: flex; align-items: center; justify-content: space-between; }
+        .container { max-width: 600px; margin: 0 auto; padding: 15px; }
+        .category-title { color: #d4af37; font-weight: 900; font-size: 20px; margin: 25px 0 10px 0; border-left: 4px solid #d4af37; padding-left: 10px; }
+        .mezmur-card { background: #111; border: 1px solid #222; border-radius: 15px; padding: 20px; margin-bottom: 15px; cursor: pointer; }
+        .m-header { display: flex; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #222; padding-bottom: 10px; }
+        .m-num { width: 35px; height: 35px; background: #d4af37; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #000; font-weight: 900; margin-right: 12px; }
+        .m-name { font-weight: 800; font-size: 19px; color: #fff; }
+        .m-lyrics { font-size: 16px; color: #ddd; line-height: 2; white-space: pre-line; text-align: left; background: #0a0a0a; padding: 15px; border-radius: 8px; }
+        .copy-hint { margin-top: 15px; font-size: 12px; color: #d4af37; text-align: right; font-weight: bold; border-top: 1px dashed #333; padding-top: 8px; }
+        #toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #d4af37; color: #000; padding: 12px 25px; border-radius: 50px; font-weight: bold; display: none; z-index: 1000; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="welcome.html" class="text-[#d4af37] font-black">‹ ተመለስ</a>
+        <h1 class="text-xl font-black">የመዝሙራት ጥራዝ</h1>
+        <div class="w-10"></div>
+    </div>
+
+    <div class="container" id="mezmurList"></div>
+    <div id="toast">ግጥሙ ኮፒ ተደርጓል! ✅</div>
+
+    <script>
+        const sections = [
+            {
+                title: "የምስጋና መዝሙራት",
+                items: [
+                    { id: 1, title: "ተናገሩ ተናገሩ", lyrics: "ተናገሩ ተናገሩ ድንቅ ሥራውንም መስክሩ\nተዓምሩን ለዓለም ንገሩ /፪/\nድንቅ ሥራውን መስክሩ" },
+                    { id: 2, title: "ኖላዊ ትጉኅ", lyrics: "ኖላዊ ትጉኅ ዘኢትነውም /፪/\nማኅበረነ /፪/ ዕቀብ በሠላም /፬/\n\nትርጉም፦ የማታንቀላፋ ትጉሀ እረኛችን /፪/\nጠብቅልን በሰላም ማኅበራችንን /፪/" },
+                    { id: 3, title: "ኑ የእግዚአብሔርን", lyrics: "ኑ የእግዚአብሔርን ድንቅ ሥራውን እዩ /፪/\nየአምላክን ቸርነት ፍቅሩንም ቀምሰናል\nበነገሮች ሁሉ ሲረዳን አይተናል /፪/\n\nተአምርህን አይቶ ማነው ያልወደደህ\nየሞት አዋጅ ስትሽር ፍሰሀን ተክተህ\nመረጥኩህ ለነፍሴ ለዘለአለሙ ኑሮ\nማን መቆም ይችላል ካንተ ተሰውሮ\n\nየስጋዬን ህመም የነፍሴንም እየው\nበከሀሊነትህ ያሻህን አድርገው\nየወደድከው ይሁን ፈቃድህ ይፈፀም\nአትተኛምና ባርያህን ለመጥቀም\n\nምንም ባይኖረንም ብንሆን ባዷችንን\nበረከቱን ሰጥቶ ሞልቷል እጃችንን\nቅንጣት ባይኖረንም አከናውኖልናል\nየሀብታችን ምንጮች ሳይነጥፉ ቀድተናል\n\nወደ ደጅህ መግቢያ ይዣለሁ መቃኑን\nበፊቴ ያለውን አልፌ ባሕሩን\nየግፍን እንጀራ ነፍሴ ተፀይፋ\nመኖርን ወደደች አንተን ተደግፋ\n\nኃጢአቴን አንጽቷል የዘመናት ሸክሜን\nበፍቅር አፅንቶኛል አሳርፎት ልቤን\nድንቅ ነው ማዳኑ ቃላት የማይገልፀው\nአፌን በሳቅ ሞላው ምስጋና ይድረሰው" },
+                    { id: 4, title: "እንደ እግዚአብሔር ያለ", lyrics: "እንደ እግዚአብሔር ያለ ማንም የለምና /፪/\nእልል በሉ ቁሙ ለምስጋና /፪/\n\nባሕር ተከፈለ እስኪታይ መሬቱ\nፈርኦን ወደቀ አልሰራም ትምክህቱ\nደካሞችም ጸንተው ተራመዱ\nኃይለኞችም ይኸው ተዋረዱ\n\nየኢያሪኮ ቅጥር የማይደፈረው\nይኸው ፈራረሰ የሰው እጅ ሳይነካው\nኃይለኞችም ቢበረታቱብን\nእንፀናለን በእርሱ ተደግፈን\n\nየተወረወረው የጠላታችን ጦር\nሜዳ ላይ ወደቀ ጋሻ ሆኖ እግዚአብሔር\nለሥላሴ ይድረስ ምስጋናችን\nተሸነፈ አዳኝ ጠላታችን\n\nባሕር ላይ ሲራመድ ሞገስ አለው እርሱ\nበግርማው ሲነሳ ፀጥ ይላል ንፋሱ\nየድንግል ልጅ እኛ የምናመልከው\nከሀሊ ነው የለም የሚሳነው" },
+                    { id: 5, title: "እውነተኛው ሰላም", lyrics: "እውነተኛው ሰላም ያለው ከቤትህ ነው /፪/\nእርዳኝ አልናወፅ እለምንሀለሁ /፪/\n\nኃጢአቴን ሳስበው ልቤ ይጨነቃል\nካንተ መለየቴ ነፍሴን አድክሟታል\nወዳንተ መልሰኝ እኔ እመለሳለሁ\nእውነተኛው ሰላም ያለው ከቤትህ ነው\n\nለቅዳሴው ፀሎት ዘውትር እንዳልተጋሁ\nአደባባይ ቆሜ ስምህን እንዳልጠራሁ\nተሰነካክዬ ወድቄያለሁና\nእርዳኝ አማኑኤል በኃይማኖት ልጽና\n\nዓይኔ እንባን ያምንጭ ላልቅስ ስለ ኃጢአቴ\nየንሰሐ ትሁን ቀሪዋ ሕይወቴ\nበመዳኔ ሰዓት በዛሬዋ ዕለት\nፍቅርህን አስቤ መጣሁ ከአንተ ፊት\n\nጌታ ሆይ ፀፀቴን እንባዬን ተቀበል\nአባትሽ/ህ ነኝ በለኝ እኔም ልጅ ነኝ ልበል\nዘይት ሳላዘጋጅ ድንገት መጥተህብኝ\nበርህን በመዝጋት ከደጅ አታስቀረኝ" },
+                    { id: 6, title: "ያልጠፋነው", lyrics: "ያልጠፋነው ከእግዚአብሔር ምሕረት የተነሳ ነው /፪/\nቸርነቱ ከቶ አያልቅምና\nርሕራሔው ከቶ አያልቅምና\nይገባዋል ክብርና ምስጋና\n\nፈታኝ ሲያንገላታን በባሕር ስንሔድ\nማዕበል ተነስቶ ያየሥጋ ሞገድ\nሕይወት ስትመዘን ልባችን ሲናወጥ\nለጠላት ሳይተወን አደረገልን ጸጥ\n\nስለሆነ ሩሕሩህ ፈጥኖ የማይቀየም\nበንሰሐ እንቅረብ አንሂድ ወደ ዓለም\nምስክር ነንና አይተናል ማዳኑን\nበእርሱ ተማርከናል ቀምሰን ቸርነቱን\n\nበበደልነው በደል ማረን እንላለን\nካንተ ተለይተን ወዴት እንሄዳለን\nዓለም የማያውቀው የማይመረምረው\nበውስጣችን አለ እኛ የምናመልከው\nከእንግዲህ አልፈልግም የሸንጋይ ምላስ\nቃልህ ይቆጣጠረኝ በስጋም በነፍስ\n\nአንተ ካከበርከኝ ማን ያዋርደኛል\nአይኔን ከሰው አንሳው አሁንስ ታክቶኛል" },
+                    { id: 7, title: "እግዚአብሔርን ጠራሁት", lyrics: "እግዚአብሔርን ጠራሁት በሐዘኔ ግዜ /፪/\nአወጣኝ ከጭንቀት ከሐዘን ከትካዜ /፪/\n\nየልመናዬን ድምጽ እርሱ ሰምቷልና\nጆሮውን ወደኔ አዘንብሏልና\nበዘመኔ ሁሉ ስጠራው እኖራለሁ\nጎስቋላ ብሆንም ምስጋና አቀርባለሁ /፪/\n\nእንደ ቃልህ መሄድ መራመድ ተስኖኝ\nየኃጢአቱ መንገድ ማዕበሉ ገፍቶኝ\nወደ እርሱ ስማጸን ደግሞም ስጸጸት\nአላሳፈረኝም መጣ በምሕረት /፪/\n\nበበዛው ምሕረቱ ያለፈውን ትቶ\nበፍቅሩ ጎበኘኝ አልተወኝም ከቶ\nሊቀበለኝ ወዶ ፊቱን አበራልኝ\nማን ይቃወመኛል እግዚአብሔር ካለልኝ /፪/\n\nኖኅን እንዳዳንከው እኛንም አድነን\nከቀስቱ እንድናመጥ ምልክትን ስጠን\nበትርህ ምርኩዝህ እነርሱ ያጽናኑን\nአንተ ከእኛጋር ነህ አንፈራም ክፉውን /፪/" },
+                    { id: 8, title: "ልቤ በእግዚአብሔር", lyrics: "ልቤ በእግዚአብሔር ፀና /፪/\nአፌን አላቀቅሁኝ ለስሙ ምስጋና\n\nበጠላቶቼ ላይ አፌ ተከፈተ\nማዳኑን አይቼ ልቤ ተመሰጠ\nእንደ እግዚአብሔር ያለ ረዳት ማን አለ\nደካማ ባርያውን ስለተቀበለ\n\nጠግበው የነበሩ እንጀራን ተራቡ\nተርበውም ሳሉ እረኩ ጠገቡ\nመች ጎድሎብኝ ያውቃል አንተን ተደግፌ\nበእጆቼ በረከት ተሞልቷል መዳፌ\n\nእግዚአብሐር ይገድላል እንዲሁም ያድናል\nየኃይለኞቹን ቀስት ሰብሮ ይታደጋል\nመካኒቱ ሃና ወለደች ሰባት\nሥራህ ይገርመኛል በቀን በሌሊት\n\nምስኪኑን ከጉድፍ ያነሳል ከምድር\nይዘረጋለታል የክብርን ወንበር\nተመከረ ልቤ ሃናን ተመልክቶ\nእግዚአብሔር ለጋስ ነው ለጠበቀው ከቶ" },
+                    { id: 9, title: "እናመሰግንሀለን", lyrics: "እናመሰግንሀለን እናመሰግንሀለን /፪/\nእንደ አባቶቻቸን በማሕሌት እንጠራሀለን\nእንደ ቅዱሳኑ ለክብርህ እንዘምራለን\n\nለአምላክ ውዳሴ ለፈጣሪ ክብር\nማለዳ ተነስተን ምስጋና ስንጀምር\nየአባቶች ዝማሬ ቅኔ መወድሱ\nሲሰማ ደስ ይላል በቤተ መቅደሱ\n\nሥርዓተ ሰማይ በምድር ተሰምቶ\nበአባቶች ልቦና የአምላክ ጥበብ ሞልቶ\nዝማሬው ፈለቀ ከታላቁ መቅደስ\nበጥዑመ ዜማ ፈጣሪ ሊወደስ\n\nድምፁ ቀሰቀሰን ሰአታት ቅዳሴው\nየያሬድ ፀናፅል መሰንቆ በገናው\nየፅዮን ደናግል ለመዝሙር ተነሱ\nሥሉስ ቅዱስ በሉ ስሙን አወድሱ" },
+                    { id: 10, title: "ኃይልን በሚሰጠኝ", lyrics: "ኃይልን በሚሰጠኝ በክርስቶስ ሁሉን እችላለሁ /፪/\nፈተና ቢገጥመኝ ለበጎ ነው ብዬ አልፋለሁ /፪/\n\nበሰንሰለት አስረው በወሕኒ ቢጥሉኝ\nመከራን አብዝተው እጅግ ቢያስጨንቁኝ\nለበጎ ነው ብዬ ተስፋ አድርጌሀለሁ\nይሁን አንተ ያልከው እገዛልሃለሁ\n\nትናንትናም ዛሬም አንተ ያው አንተነህ\nፍቅርህ አይቀየር ወረትም የለብህ\nስምህን መጥራቴ ሞገስ ሆኖልኛል\nጠላቴ ቢፎክር መች ያሸንፈኛል\n\nከመከራው ብዛት ጉልበቴ ደከመ\nትካዜ ከቦኛል ተስፋዬ ጨለመ\nነገር ቢሆን ባይሆን አንተን እንዳከብር\nአድለኝ በጸጋ ጌታ ያንተን ክብር\n\nከሀገር ወጥቼ በዱር መሰደዴ\nባዕዳን ሀገር እርቄ መሄዴ\nለበጎ ነውና መቼ ይከፋኛል\nፈጽሞ እንዳልጠፋ ፍቅርህ ይይዘኛል" }
+                ]
+            }
+        ];
+
+        const listDiv = document.getElementById('mezmurList');
+        sections.forEach(sec => {
+            const h = document.createElement('div');
+            h.className = "category-title";
+            h.innerText = sec.title;
+            listDiv.appendChild(h);
+
+            sec.items.forEach(m => {
+                const card = document.createElement('div');
+                card.className = "mezmur-card";
+                card.onclick = () => {
+                    const footer = "\n\n______________________\nምንጭ፦ የወልድያ ሰንበት ትምህርት ቤቶች አንድነት";
+                    navigator.clipboard.writeText("ርዕስ፦ " + m.title + "\n\n" + m.lyrics + footer);
+                    const t = document.getElementById('toast');
+                    t.style.display = 'block';
+                    setTimeout(() => t.style.display = 'none', 2000);
+                };
+                card.innerHTML = `
+                    <div class="m-header">
+                        <div class="m-num">${m.id}</div>
+                        <div class="m-name">${m.title}</div>
+                    </div>
+                    <div class="m-lyrics">${m.lyrics}</div>
+                    <div class="copy-hint">ለመቅዳት ይንኩ</div>
+                `;
+                listDiv.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>

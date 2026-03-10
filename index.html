@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የወልድያ ሰንበት ትምህርት ቤቶች አንድነት</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@100;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans Ethiopic', sans-serif; background-color: #020617; color: #f8fafc; scroll-behavior: smooth; opacity: 0; }
+        
+        .gold-text {
+            background: linear-gradient(to right, #d4af37, #f7e08a, #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-compact {
+            background: rgba(2, 6, 23, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 0.5rem 1.5rem;
+        }
+
+        .logo-circle {
+            width: 55px; height: 55px; border-radius: 50%; border: 2px solid #d4af37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); object-fit: cover; background: #fff;
+        }
+
+        .btn-premium {
+            background: linear-gradient(45deg, #b8860b, #d4af37);
+            color: #020617; font-weight: 800; padding: 10px 25px; border-radius: 50px;
+            transition: 0.4s; display: inline-block; text-align: center;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        .btn-premium:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5); }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px; transition: 0.4s;
+        }
+        .service-card:hover { border-color: #d4af37; background: rgba(212, 175, 55, 0.05); transform: translateY(-10px); }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-compact fixed w-full z-50 top-0">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <img src="logo.png" alt="አንድነት ሎጎ" class="logo-circle">
+                <div class="hidden sm:block leading-tight">
+                    <h1 class="text-xl font-black gold-text">ወልድያ ሰ.ት.ቤ.አ</h1>
+                    <p class="text-[9px] text-gray-500 tracking-[0.3em] uppercase">አንድነት • Unity</p>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex gap-8 text-[12px] font-bold uppercase tracking-widest">
+                <a href="#" class="text-gray-300 hover:text-yellow-500 transition">መነሻ</a>
+                <a href="#services" class="text-gray-300 hover:text-yellow-500 transition">አገልግሎቶች</a>
+                <a href="#gallery" class="text-gray-300 hover:text-yellow-500 transition">ጋለሪ</a>
+            </div>
+
+            <a href="home.html" class="btn-premium text-xs transition-link">ይመዝገቡ</a>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex items-center justify-center pt-32 px-6 text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#d4af37 1px, transparent 1px); background-size: 30px 30px;"></div>
+        <div class="max-w-4xl relative z-10">
+            <span class="reveal text-yellow-500 font-bold tracking-[0.5em] text-xs uppercase mb-4 block">በወልድያ ከተማ የሚገኙ ሰንበት ትምህርት ቤቶች</span>
+            <h2 class="reveal text-5xl md:text-8xl font-black mb-8 leading-tight">
+                የሕብረት <span class="gold-text">አገልግሎት</span> <br>ለቤተክርስቲያን እድገት
+            </h2>
+            <p class="reveal text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light">
+                መረጃዎችን በዲጂታል በማድረስ፣ አባላትን በማስተባበር እና መንፈሳዊ ትምህርቶችን ለምእመናን በማድረስ የአንድነቱን ራዕይ እናሳካለን።
+            </p>
+            <div class="reveal flex flex-wrap justify-center gap-6">
+                <a href="welcome.html" class="btn-premium px-10 py-4 transition-link">አሁኑኑ ይጀምሩ</a>
+                <a href="#services" class="border border-gray-600 hover:bg-white hover:text-black transition px-10 py-4 rounded-full font-bold">ተጨማሪ መረጃ</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-[#010413] px-6">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h3 class="text-3xl md:text-5xl font-black mb-4 gold-text">አገልግሎቶቻችን</h3>
+                <div class="w-24 h-1 bg-yellow-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="service-card p-10">
+                    <div class="text-4xl mb-6">⛪</div>
+                    <h4 class="text-2xl font-bold mb-4">ትምህርተ ወንጌል</h4>
+                    <p class="text-gray-500 leading-relaxed italic">በሊቃውንት የሚሰጡ ጥልቅ ትምህርቶች፣ የቤተክርስቲያን ታሪክና የህይወት መመሪያዎች።</p>
+                </div>
+                <div class="service-card p-10">
+                    <div class="text-4xl mb-6">📅</div>
+                    <h4 class="text-2xl font-bold mb-4">መርሐ ግብሮች</h4>
+                    <p class="text-gray-500 leading-relaxed italic">ሳምንታዊ ጉባኤያት፣ ዓመታዊ በዓላትና የአንድነቱ የጋራ እንቅስቃሴዎች ማሳወቂያ።</p>
+                </div>
+                <div class="service-card p-10">
+                    <div class="text-4xl mb-6">📚</div>
+                    <h4 class="text-2xl font-bold mb-4">ዲጂታል ቤተ-መጻሕፍት</h4>
+                    <p class="text-gray-500 leading-relaxed italic">መንፈሳዊ መጻሕፍት፣ መዝሙራትና ትምህርታዊ ቪዲዮዎችን በቀላሉ ማግኘት የሚችሉበት።</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="py-16 border-t border-gray-900 text-center">
+        <div class="container mx-auto px-6">
+            <h4 class="gold-text text-2xl font-bold mb-6">ወልድያ ሰንበት ትምህርት ቤቶች አንድነት</h4>
+            <div class="flex justify-center gap-8 mb-8 text-xs font-bold tracking-widest text-gray-400">
+                <a href="#" class="hover:text-yellow-500">TELEGRAM</a>
+                <a href="#" class="hover:text-yellow-500">FACEBOOK</a>
+            </div>
+            <p class="text-[10px] text-gray-700 uppercase tracking-[0.5em]">© 2026 የወልድያ ሰንበት ትምህርት ቤቶች አንድነት</p>
+        </div>
+    </footer>
+
+    <script>
+        // ገጹ ሲከፈት (Fade In)
+        window.addEventListener("load", () => {
+            gsap.to("body", { opacity: 1, duration: 1, ease: "power2.out" });
+            gsap.from(".reveal", { opacity: 0, y: 30, duration: 1.2, stagger: 0.2, ease: "power3.out" });
+        });
+
+        // ገጹ ሲቀየር (Fade Out Animation)
+        const links = document.querySelectorAll(".transition-link");
+        links.forEach(link => {
+            link.addEventListener("click", function(e) {
+                e.preventDefault();
+                const targetUrl = this.getAttribute("href");
+
+                gsap.to("body", {
+                    opacity: 0,
+                    y: -30,
+                    duration: 0.7,
+                    ease: "power2.inOut",
+                    onComplete: () => {
+                        window.location.href = targetUrl;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

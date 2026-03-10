@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ቤተ-መጻሕፍት - ወልድያ ሰ.ት.ቤ.አ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Noto Sans Ethiopic', sans-serif; 
+            background-color: #000000; 
+            color: #ffffff; 
+            margin: 0; padding: 0;
+        }
+
+        .header-top {
+            background-color: #000000;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #d4af37;
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .main-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        .book-item {
+            background: #111111;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            border: 2px solid #222222;
+        }
+
+        .icon-circle {
+            width: 50px; height: 50px;
+            background: #d4af37;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .text-content { flex-grow: 1; }
+
+        .book-title { 
+            font-size: 18px; 
+            font-weight: 900; 
+            color: #ffffff; 
+            margin-bottom: 2px;
+        }
+
+        .book-desc { 
+            font-size: 12px; 
+            color: #cccccc; 
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.2s;
+        }
+
+        .download-btn { background: #d4af37; color: #000; }
+        .view-btn { background: #ffffff; color: #000; }
+        
+        .action-btn:active { transform: scale(0.9); }
+    </style>
+</head>
+<body>
+
+    <div class="header-top">
+        <a href="welcome.html" class="text-[#d4af37] font-black text-lg">‹ ተመለስ</a>
+        <h1 class="text-xl font-black text-white">የመጻሕፍት ዝርዝር</h1>
+        <div class="w-10"></div>
+    </div>
+
+    <div class="main-container">
+
+        <div class="book-item">
+            <div class="icon-circle">📖</div>
+            <div class="text-content">
+                <div class="book-title">ቅዱሳት መፃህፍት ጥናት</div>
+                <div class="book-desc">1ኛ ክፍል መማሪያ (PDF)</div>
+            </div>
+            <div class="btn-group">
+                <a href="Tnat.pdf" target="_blank" class="action-btn view-btn" title="አንብብ">👁️</a>
+                <a href="Tnat.pdf" download class="action-btn download-btn" title="አውርድ">⬇️</a>
+            </div>
+        </div>
+
+        <div class="book-item">
+            <div class="icon-circle">⛪</div>
+            <div class="text-content">
+                <div class="book-title">ስርዓተ ቤተክርስቲያን</div>
+                <div class="book-desc">1ኛ ክፍል መማሪያ (PDF)</div>
+            </div>
+            <div class="btn-group">
+                <a href="sreat.pdf" target="_blank" class="action-btn view-btn">👁️</a>
+                <a href="sreat.pdf" download class="action-btn download-btn">⬇️</a>
+            </div>
+        </div>
+
+        <div class="book-item">
+            <div class="icon-circle">⚖️</div>
+            <div class="text-content">
+                <div class="book-title">ክርስቲያናዊ ሥነ-ምግባር</div>
+                <div class="book-desc">1ኛ ክፍል መማሪያ (PDF)</div>
+            </div>
+            <div class="btn-group">
+                <a href="snemgbar.pdf" target="_blank" class="action-btn view-btn">👁️</a>
+                <a href="snemgbar.pdf" download class="action-btn download-btn">⬇️</a>
+            </div>
+        </div>
+
+        <div class="book-item">
+            <div class="icon-circle">📜</div>
+            <div class="text-content">
+                <div class="book-title">የግእዝ ቋንቋ ትምህርት</div>
+                <div class="book-desc">5ኛ ክፍል መማሪያ (PDF)</div>
+            </div>
+            <div class="btn-group">
+                <a href="geez.pdf" target="_blank" class="action-btn view-btn">👁️</a>
+                <a href="geez.pdf" download class="action-btn download-btn">⬇️</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ኦንላይን ማስነበቢያ ዘዴ፦ 
+        // በሞባይል ብሮውዘር ላይ ፒዲኤፉን በቀጥታ እንዲከፍት 'target="_blank"' ይረዳል።
+        // ድረ-ገጹን ኦንላይን (GitHub) ላይ ስትጭነው ሙሉ በሙሉ ይሰራል።
+    </script>
+</body>
+</html>

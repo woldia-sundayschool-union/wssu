@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ተውኔት - የወልድያ ሰ.ት.ቤ.አ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@100;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans Ethiopic', sans-serif; background-color: #020617; color: #f8fafc; }
+        .gold-text { background: linear-gradient(to right, #d4af37, #f7e08a, #b8860b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .play-card {
+            background: rgba(30, 41, 59, 0.3);
+            border-left: 5px solid #d4af37;
+            border-radius: 0 15px 15px 0;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .play-card:hover { transform: scale(1.02); background: rgba(212, 175, 55, 0.1); }
+
+        /* Reader Overlay */
+        #play-reader {
+            display: none; position: fixed; inset: 0; background: #fff; color: #111;
+            z-index: 1000; overflow-y: auto; padding: 50px 20px;
+        }
+        #play-reader.active { display: block; }
+        .reader-box { max-width: 800px; margin: 0 auto; }
+        .btn-back { position: fixed; top: 20px; left: 20px; background: #d4af37; color: #000; padding: 8px 20px; border-radius: 50px; font-weight: bold; }
+        .copy-info { background: #f3f4f6; padding: 10px; border-radius: 10px; font-size: 12px; margin-bottom: 20px; color: #666; }
+    </style>
+</head>
+<body class="py-16 px-4">
+
+    <div class="container mx-auto max-w-4xl">
+        <div class="text-center mb-16">
+            <h1 class="text-5xl md:text-7xl font-black gold-text mb-6 italic uppercase">ተውኔት</h1>
+            <p class="text-gray-400 text-lg italic">"ሕይወትን በመድረክ ላይ"</p>
+            <div class="w-24 h-1 bg-yellow-600 mx-auto mt-6"></div>
+        </div>
+
+        <div id="plays-container" class="space-y-4">
+            </div>
+    </div>
+
+    <div id="play-reader">
+        <button class="btn-back" onclick="closePlay()">ተመለስ</button>
+        <div class="reader-box">
+            <div class="copy-info">ማሳሰቢያ፡ ይህ ተውኔት ለልምምድ እንዲመችህ ሙሉ ጽሑፉ እዚህ ይገኛል።</div>
+            <h2 id="p-title" class="text-4xl font-black mb-6 text-gray-900 border-b-4 border-yellow-500 pb-2"></h2>
+            <div id="p-body" class="text-lg leading-relaxed space-y-4 whitespace-pre-wrap"></div>
+            <button onclick="copyCurrentScript()" class="mt-10 bg-black text-white px-8 py-3 rounded-full font-bold">ጽሑፉን ኮፒ አርግ</button>
+        </div>
+    </div>
+
+    <script>
+        const allPlays = [
+            { title: "የዘመኑ ጾም", type: "ኮሜዲ", content: "ገጸ ባህሪ፡ ተስፋዬ እና በቀለ\n\nተስፋዬ፡ (ስጋ ቤት ደጃፍ ቆሞ) ኧረ ይሄ ስጋ ነው ወይስ ቅቤ? እንዴት ያምራል?\nበቀለ፡ ተስፋዬ ምን እያደረግክ ነው? ጾም እኮ ነው!\nተስፋዬ፡ ኧረ እኔ ዝም ብዬ በዓይኔ እየበላሁት ነው... በዓይን መብላት አይፈቀድም እንዴ?\nበቀለ፡ ሆድህ እኮ እየጮኸ ነው!\nተስፋዬ፡ ሆዴ እኮ አይደለም የጮኸው... የኪሴ ብር ነው መግዛት ስላልቻለ ያለቀሰው!" },
+            { title: "የእናቴ ጸሎት", type: "ልብ የሚነካ", content: "ገጸ ባህሪ፡ እናት እና ልጅ\n\nእናት፡ ጌታ ሆይ! ልጄን ወደ ቤቱ መልስልኝ። ከክፉ መንገድ አውጣው።\nልጅ፡ (ከስተጀርባ በዝግታ ይመጣል) እማዬ?\nእናት፡ (ደንግጣ ዞር ትላለች) ልጄ? በእውነት አንተ ነህ?\nልጅ፡ ጸሎትሽ እረፍት ነሳኝ እማዬ... ወደ ቤት ተመልሻለሁ።" },
+            { title: "አባ መላ", type: "ኮሜዲ", content: "አባ መላ በየሰንበቱ አዳዲስ 'ህመም' እየፈጠረ ከአገልግሎት ሲሸሽ በመጨረሻ ራሱ የፈጠረው ምክንያት ወጥመድ የሆነበት አስቂኝ ድራማ።" },
+            { title: "የጠፋው በግ", type: "ልብ የሚነካ", content: "ከቤተክርስቲያን ርቆ የኖረ ሰው ወደ ቤቱ ሲመለስ ያጋጠመው አቀባበልና ይቅርታ።" },
+            { title: "ቴክኖሎጂና አያቴ", type: "ኮሜዲ", content: "አያቴ ስማርት ፎን ሲጠቀሙ የፈጠሩት ምስቅልቅልና አስቂኝ ንግግሮች።" },
+            { title: "የመጨረሻው ንስሐ", type: "ልብ የሚነካ", content: "በሞት አፋፍ ላይ ያለ ሰው ካህኑን ጠርቶ ምስጢሩን ሲናዘዝ የሚታይ ልብ የሚነካ ትዕይንት።" },
+            { title: "የድግሱ ጥሪ", type: "ኮሜዲ", content: "ያልተጠራበት ድግስ ላይ ሁሉ ተገኝቶ የማይጠገብ ሰው ገጠመኝ።" },
+            { title: "የጓደኛ መስዋዕትነት", type: "ልብ የሚነካ", content: "ጓደኛው አደጋ ላይ ሲወድቅ ራሱን አደጋ ላይ ጥሎ ያዳነው ወጣት እውነተኛ ታሪክ።" },
+            { title: "አዲሱ ዘማሪ", type: "ኮሜዲ", content: "ድምጹ የማይመች ግን ለመዘመር ቆርጦ የተነሳ ወጣትና የሰዎች ምላሽ።" },
+            { title: "የወላጅ ምርቃት", type: "ልብ የሚነካ", content: "በድህነት ልጃቸውን ያስተማሩ ወላጆች ለምርቃት ሲያበቁ የሚሰማቸው ደስታ።" },
+            { title: "የአገልጋዩ ሚስጥር", type: "ልብ የሚነካ", content: "በድብቅ ለድሆች ዳቦ የሚያድል ወጣት ምስጢሩ ሲጋለጥ።" },
+            { title: "የስብሰባው ጋጋታ", type: "ኮሜዲ", content: "አምስት ደቂቃ ተብሎ ተጀምሮ አምስት ሰዓት የፈጀ ስብሰባና የታዳሚዎች ትዕግስት ማጣት።" },
+            { title: "የፍቅር ኃይል", type: "ልብ የሚነካ", content: "ለዓመታት ተጣልተው የነበሩ ጎረቤቶች በልጆቻቸው ሰርግ ላይ ሲታረቁ።" },
+            { title: "የሰነፉ ጸሎት", type: "ኮሜዲ", content: "'ጌታ ሆይ መሬቱ ታርሶ እንዲያድርልኝ' እያለ የሚጸልይ ሰነፍ ገበሬ።" },
+            { title: "የልጅነት ትዝታ", type: "ልብ የሚነካ", content: "ከሀገር ውጭ ኖሮ የተመለሰ ሽማግሌ የልጅነት ጓደኞቹን ፎቶ እያየ የሚሰማው ናፍቆት።" },
+            { title: "የካባው ክብር", type: "ልብ የሚነካ", content: "አባት ልጃቸው ዲያቆን ሆኖ ሲያዩት የሚፈስ የደስታ እምባ።" },
+            { title: "የከተማው ወሬ", type: "ኮሜዲ", content: "አንዲት ወሬ ከተማውን አዳርሳ ስትመለስ የሆነችው አስቂኝ ለውጥ።" },
+            { title: "የመጽሐፍ ቅዱስ ውድድር", type: "ኮሜዲ", content: "መልስ ሳያውቁ ኮርጆ ለመመለስ የሚደረግ አስቂኝ ጥረት።" },
+            { title: "የመከራው ቀን", type: "ልብ የሚነካ", content: "ሁሉንም ነገር ቢያጣም ሃይማኖቱን ያልሸጠ ሰው ጽናት።" },
+            { title: "የአንድነት ኃይል", type: "ልብ የሚነካ", content: "ትናንሽ ሰንበት ትምህርት ቤቶች ተባብረው ትልቅ ስራ ሲሰሩ የሚያሳይ።" }
+        ];
+
+        const container = document.getElementById('plays-container');
+        allPlays.forEach((play, i) => {
+            container.innerHTML += `
+                <div class="play-card p-6 flex justify-between items-center group" onclick="openPlay(${i})">
+                    <div>
+                        <span class="text-xs text-yellow-600 font-bold uppercase tracking-widest">${play.type}</span>
+                        <h3 class="text-xl font-bold group-hover:text-yellow-500 transition">${play.title}</h3>
+                    </div>
+                    <span class="text-2xl text-gray-600 group-hover:text-yellow-500">📖</span>
+                </div>
+            `;
+        });
+
+        let currentOpenIndex = null;
+
+        function openPlay(i) {
+            currentOpenIndex = i;
+            document.getElementById('p-title').innerText = allPlays[i].title;
+            document.getElementById('p-body').innerText = allPlays[i].content;
+            document.getElementById('play-reader').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePlay() {
+            document.getElementById('play-reader').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function copyCurrentScript() {
+            const scriptText = allPlays[currentOpenIndex].content;
+            navigator.clipboard.writeText(scriptText).then(() => {
+                alert("ሙሉ የተውኔቱ ጽሑፍ ኮፒ ተደርጓል! ✅");
+            });
+        }
+    </script>
+</body>
+</html>
